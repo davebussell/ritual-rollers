@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!e) return { title: 'Event not found' }
   const title = `${e.name}, ${e.city}: results and course`
   const description = `${e.disciplines.map(d => DISCIPLINE_LABEL[d]).join(', ')} in ${e.city}, ${e.region}. ${e.about}`.slice(0, 300)
-  return { title, description, alternates: { canonical: `/events/${slug}` }, openGraph: { title, description, url: `https://ritualrollers.com/events/${slug}`, type: 'website' } }
+  return { title, description, alternates: { canonical: `/events/${slug}` }, openGraph: { title, description, url: `https://ritualrollers.com/events/${slug}`, type: 'website', images: [{ url: '/og-default.png', width: 1200, height: 630 }] } }
 }
 
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {

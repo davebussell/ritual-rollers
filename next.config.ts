@@ -3,6 +3,21 @@ import type { NextConfig } from 'next'
 // Old addresses from the conditions site (until 2026-10-27) and the outdoor-trips site before it.
 // /ride and /ride/<id> were the 3D ride (2026-10-27, retired the same day): parks pages show the 3D map now.
 const nextConfig: NextConfig = {
+  // Security headers on every response (2026-12-03 audit). Geolocation stays allowed for the nearby-parks finder.
+  // No Content-Security-Policy yet: GA, Clarity, Supabase and the map tiles need an allow-list tested on a preview.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), payment=(), geolocation=(self)' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       { source: '/scout', destination: '/cities', permanent: true },

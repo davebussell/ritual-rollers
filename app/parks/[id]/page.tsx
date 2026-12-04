@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     alternates: { canonical: `/parks/${id}` },
     // Unnamed parks are useful on the map but too thin to index
     robots: park.name ? undefined : { index: false, follow: true },
-    openGraph: { title, description, url: `${SITE}/parks/${id}`, type: 'website' },
+    openGraph: { title, description, url: `${SITE}/parks/${id}`, type: 'website', images: [{ url: '/og-default.png', width: 1200, height: 630 }] },
   }
 }
 
