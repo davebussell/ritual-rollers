@@ -42,6 +42,9 @@ their place (Dave asked for them), not as routes.
   riders' photos and area counts (`006_photos_and_area_plans.sql`, after 005).
   Dave runs migrations in the SQL editor; Claude may not.
   The old trips/photos/follows tables are left in place, unused. Drafts 002 and 003 were retired unapplied.
+- Supabase must never hold a page (2026-12-09, PR #12): server-side clients use `lib/supabase/fetch.ts` (2.5 s timeout,
+  failures raised as AbortError so PostgREST doesn't retry them 1 + 2 + 4 s, Supabase skipped for 60 s after a failure).
+  Keep it on any new server-side client. Before it, the paused project made city pages take 7 s and spot pages 14 s.
 - Netlify Forms: `crew` (/crews/add) and `report` (photo, profile and rider page report links), declared in `public/__forms.html`
   because Next renders the pages. Both should email dave@clickshift.ca (check the form notifications in Netlify).
 
