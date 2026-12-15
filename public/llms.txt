@@ -1,0 +1,51 @@
+# Ritual Rollers
+
+> Spots to ride and people to ride with: skateparks, pump tracks, BMX tracks and bike parks across Canada, the US and Mexico, for skateboards, roller and inline skates, scooters, BMX and mountain bikes.
+
+Each spot page shows the park in 3D, photos of people riding it where the site has them, and who's riding it this week. The 370 featured spots were each researched with a source, and every city page also shows the parks and tracks mapped on OpenStreetMap. The photos the site shares are public domain or Creative Commons, each credited with a link to where it came from. Races and contests are listed by place, with a source for every result. Visitors pick what they ride (board, skates or bike) and the site filters to it. Anyone can browse; an account, needed to tag a spot, add friends or post photos, is for riders 16 and over. There are no private messages: everyone sees how many riders plan to be at a spot, and only a rider's friends see who. Some who's-riding entries are samples and are marked Sample.
+
+## Spots
+- [Spots](https://ritualrollers.com/spots): the best-known skateparks, plazas, DIYs, street spots, pump tracks, BMX tracks and bike parks in Canada, the US and Mexico, each in 3D, with photos of people riding them
+- [Whistler Mountain Bike Park](https://ritualrollers.com/spots/whistler-mountain-bike-park): Whistler, British Columbia. Lift-served bike park on Whistler Mountain, reached by chairlift and gondola
+- [Cowboys Park Skatepark (formerly Shaw Millennium Park)](https://ritualrollers.com/spots/cowboys-park-skatepark-calgary): Calgary, Alberta. Street, intermediate and advanced courses, a cloverleaf bowl and a large full pipe on the west edge of downtown
+- [The Plaza at The Forks](https://ritualrollers.com/spots/the-plaza-at-the-forks-winnipeg): Winnipeg, Manitoba. A plaza with rails, ledges, banks, steps and skateable art, plus a bowl
+- [Vancouver Skate Plaza (Downtown Skateboard Plaza)](https://ritualrollers.com/spots/vancouver-skate-plaza): Vancouver, British Columbia. A street plaza under the Georgia and Dunsmuir viaducts
+- [Lake Cunningham Regional Skate Park](https://ritualrollers.com/spots/lake-cunningham-regional-skate-park-san-jose): San Jose, California. A 22-foot-tall full pipe, 10 bowls from beginner to expert and a street course
+- [FDR Skatepark](https://ritualrollers.com/spots/fdr-skatepark-philadelphia): Philadelphia, Pennsylvania. Skater-built concrete under I-95 in FDR Park, grown since the mid-1990s
+- [Grant Skate Park](https://ritualrollers.com/spots/grant-skate-park-chicago): Chicago, Illinois. The Chicago Park District's free concrete skate park in the south end of Grant Park
+- [Historic Fourth Ward Skatepark](https://ritualrollers.com/spots/historic-fourth-ward-skatepark-atlanta): Atlanta, Georgia. A free public park beside the BeltLine with a rocket-shaped bowl, two more open bowls and a street plaza
+- [Lower East Side Skatepark (Coleman Playground)](https://ritualrollers.com/spots/lower-east-side-skatepark-new-york): New York. A concrete park under the Manhattan Bridge and a regular stop for jams, demos and best-trick contests
+- [Skatepark Azcapotzalco "Capital Joven"](https://ritualrollers.com/spots/skatepark-azcapotzalco-capital-joven-mexico-city): Mexico City. A Street League-certified street plaza inside Deportivo Reynosa
+
+## Cities
+- [Cities](https://ritualrollers.com/cities): skateparks, pump tracks and bike parks in every city the site covers across Canada, the US and Mexico, with who's riding them this week
+- [Riding in Toronto](https://ritualrollers.com/cities/toronto): where to ride in Toronto, Ontario: skateparks, pump tracks and bike parks in 3D, crews, shops and riders
+- [Riding in Montreal](https://ritualrollers.com/cities/montreal): where to ride in Montreal, Quebec
+- [Riding in Vancouver](https://ritualrollers.com/cities/vancouver): where to ride in Vancouver, British Columbia
+- [Riding in Calgary](https://ritualrollers.com/cities/calgary): where to ride in Calgary, Alberta
+- [Riding in Ottawa](https://ritualrollers.com/cities/ottawa): where to ride in Ottawa, Ontario
+- [Riding in New York](https://ritualrollers.com/cities/new-york): where to ride in New York
+- [Riding in Los Angeles](https://ritualrollers.com/cities/los-angeles): where to ride in Los Angeles, California
+- [Riding in San Francisco](https://ritualrollers.com/cities/san-francisco): where to ride in San Francisco, California
+- [Riding in Mexico City](https://ritualrollers.com/cities/mexico-city): where to ride in Mexico City
+
+## Riders and races
+- [Races and contests](https://ritualrollers.com/events): downhill and street luge races, skate contests, BMX and bike park events across Canada, the US and Mexico, with sourced results and the riders who won them
+- [Tampa Pro](https://ritualrollers.com/events/tampa-pro): skateboarding's longest-running pro street contest, held each spring at Skatepark of Tampa
+- [World Downhill Skateboarding Championship: Utah](https://ritualrollers.com/events/wdsc-utah-olympic-park): downhill skateboard and street luge racing at Utah Olympic Park, Park City
+- [Crankworx Whistler](https://ritualrollers.com/events/crankworx-whistler): slopestyle, dual slalom, a pump track challenge and downhill in the Whistler Mountain Bike Park
+- [Sea Otter Classic Dual Slalom](https://ritualrollers.com/events/sea-otter-classic-dual-slalom): side-by-side mountain bike racing on twin courses at Laguna Seca, Monterey
+- [Red Bull Guanajuato Cerro Abajo](https://ritualrollers.com/events/red-bull-guanajuato-cerro-abajo): an urban downhill mountain bike race through the lanes and stairways of Guanajuato
+- [UCI Pump Track World Championships qualifier (Sugar Land)](https://ritualrollers.com/events/pump-track-worlds-qualifier-sugar-land): a US pump track qualifier at Crown Festival Park, Sugar Land, Texas
+- [Kolby Parks](https://ritualrollers.com/athletes/kolby-parks): street luge results for a street and classic luge racer from Prince Edward County, Ontario
+- [Emily Pross](https://ritualrollers.com/athletes/emily-pross): downhill skateboard results for a racer from Vernon, New Jersey
+- [Dane Hanna](https://ritualrollers.com/athletes/dane-hanna): downhill skateboard results for a racer from Pender Harbour, British Columbia
+
+## Crews
+- [Crews](https://ritualrollers.com/crews): real groups you can show up to: skate crews, roller and inline nights, women's and queer sessions, BMX and mountain bike clubs
+- [Add your crew](https://ritualrollers.com/crews/add): how a crew, skate night or club can be added so riders nearby can find it
+
+## Optional
+- [Who's riding where](https://ritualrollers.com/riding): the parks riders have tagged for the coming days
+- [Riding with people you meet here](https://ritualrollers.com/guidelines): how tagging spots, friends and photos work, and who can take part
+- [Sitemap](https://ritualrollers.com/sitemap.xml): every public page
