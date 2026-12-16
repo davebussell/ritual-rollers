@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { supabaseGuard } from '@/lib/supabase/fetch'
 
 const PROTECTED: string[] = []  // pages handle sign-in themselves (with a ?next= back to where you were)
 
@@ -13,6 +14,7 @@ export async function proxy(request: NextRequest) {
     supabaseUrl,
     supabaseKey,
     {
+      global: { fetch: supabaseGuard.fetch },
       cookies: {
         getAll() { return request.cookies.getAll() },
         setAll(cookiesToSet) {
