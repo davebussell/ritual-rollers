@@ -58,3 +58,6 @@ their place (Dave asked for them), not as routes.
   none of the pages Next renders on request. So the layout's GA4 loader stands down when a gtag script is already on the
   page. Keep that guard, don't add another GA4 tag, and after a deploy check that GA4 loads once in a real browser.
 - Map data and tiles are OpenStreetMap (ODbL; tile policy: light use, keep the credit). Keep the credit lines.
+
+## Deploy log
+- 2026-12-16: merged PR #12 (Supabase fail-fast) on Dave's OK to ship waiting work ("wrap up and push any work that is waiting for approval"); Git deploy `6b22053c52889957b905c944` from `ff786bf`. 20 tests pass, tsc clean. Checked live: home, /spots and three spot pages 200 in 0.4 to 0.7 s (were 7 to 14 s). The Supabase project ritual-rollers is still paused (restoring it was refused by this session's permission check) and migrations 004 to 006 are still Dave's to run.
