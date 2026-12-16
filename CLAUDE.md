@@ -44,6 +44,7 @@ their place (Dave asked for them), not as routes.
   The old trips/photos/follows tables are left in place, unused. Drafts 002 and 003 were retired unapplied.
 - Netlify Forms: `crew` (/crews/add) and `report` (photo, profile and rider page report links), declared in `public/__forms.html`
   because Next renders the pages. Both should email dave@clickshift.ca (check the form notifications in Netlify).
+- 2026-12-15: added /llms.txt (PR #13, deploy `6b21da6f5b4ea39c0166b99c` from `ee8e276`).
 
 ## Standards
 - Check every change at 375px and at 1280px+ before saying done.
