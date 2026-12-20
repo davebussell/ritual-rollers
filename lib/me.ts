@@ -1,5 +1,6 @@
 // Who's looking: the signed-in rider (server side), and whether they can post and join.
 
+import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import type { Profile } from '@/lib/types'
 
@@ -10,7 +11,8 @@ export interface Me {
   isRider: boolean          // confirmed 16+ (profiles.age_confirmed_at)
 }
 
-export async function getMe(): Promise<Me | null> {
+// Share one auth/profile lookup across server components within this request only.
+export const getMe = cache(async (): Promise<Me | null> => {
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -21,4 +23,4 @@ export async function getMe(): Promise<Me | null> {
   } catch {
     return null
   }
-}
+})

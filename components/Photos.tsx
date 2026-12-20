@@ -1,7 +1,8 @@
-// Photos of people riding this park: openly licensed ones (credited), then riders' own. Riders can add theirs.
+// Park photos. Signed-in riders can post directly. Other submissions go to editorial review.
 
 import Link from 'next/link'
 import { getMe } from '@/lib/me'
+import { hasRiderProfile } from '@/lib/rider-profile'
 import { photosFor, riderPhotos, vintage, type LicensedPhoto } from '@/lib/photos'
 import PhotoUpload, { RemovePhoto } from '@/components/PhotoUpload'
 import ReportLink from '@/components/ReportLink'
@@ -21,15 +22,16 @@ export default async function Photos({ place, name, next, except }: { place: { p
   const licensed = photosFor(place).filter(p => p.id !== except)
   const mine = await riderPhotos(place, me?.id ?? null)
   const riders = mine ?? []
-  if (!licensed.length && !riders.length && mine === null) return null
-  const fromBanner = !!except && !licensed.length && !riders.length
+  const canSeeRiders = hasRiderProfile(me?.profile)
+  const poster = mine !== null && me?.isRider ? me.id : null
 
   return (
-    <section id="photos" className="scroll-mt-24">
-      <h2 className="h-section text-[22px] sm:text-[26px]">Riding {name}</h2>
-      {licensed.length + riders.length === 0 && (
-        <p className="mt-2 text-[15px] text-asphalt-2">{fromBanner ? 'The photo at the top is the only one so far. Got one you took? Add it.' : 'No photos of people riding here yet. Got one you took? Add it.'}</p>
-      )}
+    <section id="photos" aria-labelledby="photos-title" className="scroll-mt-24">
+      <h2 id="photos-title" className="h-section text-[22px] sm:text-[26px]">Photos of {name}</h2>
+      <p className="mt-2 text-[15px] text-asphalt-2">Show other riders the layout, your favourite line or a feature worth the trip.</p>
+      <div className="mt-3">
+        <PhotoUpload key={`${next}:${poster}`} meId={poster} place={{ name, href: next, place: 'Current park', osm: place.park ?? undefined }} />
+      </div>
       {licensed.length > 0 && (
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {licensed.map((p, i) => (
@@ -53,26 +55,15 @@ export default async function Photos({ place, name, next, except }: { place: { p
             <figure key={p.id}>
               <a href={p.url} className="block overflow-hidden rounded-lg bg-concrete-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.url} alt={p.caption ?? `A rider at ${name}`} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
+                <img src={p.url} alt={p.caption ?? name} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
               </a>
               <figcaption className="mt-1 text-[12px] text-muted">
                 {p.caption && <span className="block text-[13px] text-asphalt-2">{p.caption}</span>}
-                by <Link href={`/riders/${p.rider.username}`} className="underline underline-offset-2">{p.rider.display_name ?? p.rider.username}</Link>
+                {canSeeRiders && p.rider ? <>by <Link href={`/riders/${p.rider.username}`} className="underline underline-offset-2">{p.rider.display_name ?? p.rider.username}</Link></> : 'Rider photo'}
                 {p.mine ? <> · <RemovePhoto id={p.id} /></> : <> · <ReportLink what="photo" url={`https://ritualrollers.com${next}#photos`} compact /></>}
               </figcaption>
             </figure>
           ))}
-        </div>
-      )}
-      {mine !== null && (
-        <div className="mt-5">
-          {me?.isRider ? (
-            <PhotoUpload meId={me.id} place={{ spot: place.spot ?? null, park: place.park ?? null, name }} />
-          ) : me ? (
-            <p className="text-[15px]"><Link href={`/me?next=${encodeURIComponent(next)}`} className="prose-link font-semibold">Finish your rider profile</Link> (16+) to add a photo.</p>
-          ) : (
-            <p className="text-[15px]"><Link href={`/auth/login?next=${encodeURIComponent(next)}`} className="prose-link font-semibold">Sign in</Link> to add a photo you took here.</p>
-          )}
         </div>
       )}
     </section>

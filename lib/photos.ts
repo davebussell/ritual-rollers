@@ -1,4 +1,4 @@
-// Photos of people riding parks.
+// Photos of parks and riders.
 // 1. Openly licensed photos (public domain, CC0, CC BY, CC BY-SA, Open Government Licence) found by research
 //    (research/photos/), copied to public/photos/ by scripts/build-photos.mjs with their credits: data/photos.json.
 // 2. Riders' own photos (public.park_photos and the park-photos storage bucket, migration 006).
@@ -39,7 +39,7 @@ export interface RiderPhoto {
   height: number | null
   caption: string | null
   created_at: string
-  rider: { username: string; display_name: string | null }
+  rider: { username: string; display_name: string | null } | null
   mine: boolean
 }
 
@@ -69,11 +69,13 @@ export async function riderPhotos(place: { park?: string | null; spot?: string |
     const supabase = await createClient()
     let q = supabase.from('park_photos').select('id, path, width, height, caption, created_at, rider_id, rider:profiles(username, display_name)')
       .order('created_at', { ascending: false }).limit(48)
-    q = place.spot ? q.eq('spot_slug', place.spot) : q.eq('park_id', place.park ?? '')
+    // A photo taken at a mapped park also belongs on the matching featured spot page.
+    q = place.spot && place.park ? q.or(`spot_slug.eq.${place.spot},park_id.eq.${place.park}`)
+      : place.spot ? q.eq('spot_slug', place.spot) : q.eq('park_id', place.park ?? '')
     const { data, error } = await q
     if (error) return null
     return ((data ?? []) as unknown as { id: string; path: string; width: number | null; height: number | null; caption: string | null; created_at: string; rider_id: string; rider: { username: string; display_name: string | null } | { username: string; display_name: string | null }[] | null }[])
-      .map(p => ({ id: p.id, url: storageUrl(p.path), width: p.width, height: p.height, caption: p.caption, created_at: p.created_at, mine: p.rider_id === meId, rider: one(p.rider) ?? { username: 'rider', display_name: null } }))
+      .map(p => ({ id: p.id, url: storageUrl(p.path), width: p.width, height: p.height, caption: p.caption, created_at: p.created_at, mine: p.rider_id === meId, rider: one(p.rider) }))
   } catch {
     return null
   }

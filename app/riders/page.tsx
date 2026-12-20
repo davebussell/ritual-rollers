@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import RiderGate from '@/components/RiderGate'
+import { getMe } from '@/lib/me'
+import { riderActivities } from '@/lib/rider-profile'
 import { RiderRow } from '@/components/Rows'
 import { Empty } from '@/components/bits'
 import { ridersFor } from '@/lib/riders'
@@ -24,12 +27,14 @@ function href(params: Record<string, string | undefined>): string {
 
 export default async function RidersPage({ searchParams }: { searchParams: Promise<{ city?: string; ride?: string }> }) {
   const sp = await searchParams
-  const { wheel } = await getWheel()
-  const rideOptions = DISCIPLINES.filter(d => !wheel || wheel.disciplines.includes(d.id))
+  const [{ wheel }, me] = await Promise.all([getWheel(), getMe()])
+  const activities = riderActivities(me?.profile, wheel?.disciplines)
+  const rideOptions = DISCIPLINES.filter(d => activities.includes(d.id))
   const city = sp.city ? cityBySlug(sp.city) : undefined
   const ride = rideOptions.some(d => d.id === sp.ride) ? sp.ride : undefined
   const riders = await ridersFor({ city: city?.slug, discipline: ride, disciplines: wheel?.disciplines }, 60)
   const base = { city: city?.slug, ride }
+  if (riders === null) return <RiderGate next={href({ city: city?.slug, ride: DISCIPLINES.find(d => d.id === sp.ride)?.id })} />
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
@@ -37,11 +42,11 @@ export default async function RidersPage({ searchParams }: { searchParams: Promi
         <div className="max-w-2xl">
           <h1 className="h-display text-[34px] sm:text-[48px]">Riders</h1>
           <p className="mt-3 text-[17px] text-asphalt-2">
-            People who&apos;d like company: new in town, starting late, or looking for a crew. Find someone who rides what you ride, then catch them at a session.
+            These riders want company and share at least one activity with you.
           </p>
           {wheel && <div className="mt-3"><WheelNote label={wheel.lower} /></div>}
         </div>
-        <Link href="/me" className="btn btn-curb shrink-0">List yourself</Link>
+        <Link href="/me" className="btn btn-curb shrink-0">Edit your profile</Link>
       </div>
 
       <form action="/riders" className="mt-8 flex flex-wrap items-center gap-2">
@@ -54,17 +59,18 @@ export default async function RidersPage({ searchParams }: { searchParams: Promi
         <button type="submit" className="btn btn-dark !py-2.5">Show</button>
       </form>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Link href={href({ ...base, ride: undefined })} className="chip" aria-current={!ride ? 'page' : undefined}>{wheel ? 'Both' : 'Any wheels'}</Link>
+        <Link href={href({ ...base, ride: undefined })} className="chip" aria-current={!ride ? 'page' : undefined}>All my rides</Link>
         {rideOptions.map(d => <Link key={d.id} href={href({ ...base, ride: d.id })} className="chip" aria-current={ride === d.id ? 'page' : undefined}>{d.label}</Link>)}
       </div>
 
       <div className="mt-8">
-        {riders.length ? (
+        {!activities.length ? (
+          <Empty>Your profile has no activities for this wheel. Choose another wheel or <Link href="/me" className="prose-link font-semibold">update your profile</Link>.</Empty>
+        ) : riders.length ? (
           <div className="rows panel px-4 sm:px-5 md:columns-2 md:gap-10 md:[&>*]:break-inside-avoid">{riders.map(r => <RiderRow key={r.username} r={r} />)}</div>
         ) : (
-          <Empty>Nobody listed{city ? ` in ${city.name}` : ''} yet. <Link href="/me" className="prose-link font-semibold">Be the first</Link>.</Empty>
+          <Empty>No matching riders{city ? ` in ${city.name}` : ''} yet.</Empty>
         )}
-        {riders.some(r => r.sample) && <p className="mt-4 text-[14px] text-muted">Riders tagged Sample are made up, to show how this works. They give way as real riders list themselves.</p>}
       </div>
     </div>
   )

@@ -121,3 +121,23 @@ conflicting utility such as `hidden` on a `.btn`).
 ## Deploy
 Netlify project `ritual-rollers`, linked to this repo: every push to `main` builds and goes live. Work on a branch,
 open a pull request for a deploy preview, merge with Dave's OK. See `CLAUDE.md`.
+
+## Wheel finder and photos
+
+- The header and footer wheels request a single position on tap. The browser compares it with the public
+  `/skateparks.json` index. Location coordinates stay on the device. The Rider directory requires a saved
+  profile. Sample riders are excluded from discovery.
+- Live matching requires a listed profile, an explicit 18+ self-confirmation on each start and a shared discipline.
+  A one-hour search shares a park path and nearby park paths ordered from that public park within 40 km.
+  Invitations expire in five minutes. Names appear in the match only after both agree. No automatic friendship.
+  A rider can withdraw via the wheel or /me.
+- Apply Supabase 004, 005, 006 if pending, then 007_wheel.sql and 008_profile_discovery.sql in order. The private
+  wheel schema must stay outside the exposed schemas. Run tests/wheel.sql and tests/profile-discovery.sql only
+  on a disposable database with the migrations applied.
+- /photos and each park use browser-side EXIF lookup against /photo-spots.json. Photos near multiple spots,
+  broad footprints or missing location tags need confirmation. Matching uses park outlines, trail segments
+  and map pins. On-device board and bicycle detection provides optional hints. It does not identify people.
+  Assets are fetched and verified at build time by scripts/copy-riding-detector.mjs. The fallback uses metadata.
+- Riders with working storage can post to park-photos. Guest uploads go to the Netlify form park-photo for
+  manual review. Check the photo, permission, credit and linked park before publishing. No original EXIF or
+  original filename is sent. Previously uploaded, re-encoded photos do not retain their original GPS tags.
