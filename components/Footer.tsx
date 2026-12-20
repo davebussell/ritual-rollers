@@ -1,14 +1,15 @@
 import Link from 'next/link'
-import Wheel from '@/components/Wheel'
+import WheelFinder from '@/components/WheelFinder'
+import type { WheelValue } from '@/components/WheelPicker'
 
-export default function Footer() {
+export default function Footer({ wheel }: { wheel: WheelValue | null }) {
   return (
     <footer className="mt-24 bg-asphalt text-flyer/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5 text-flyer">
-            <Wheel size={28} />
-            <span className="font-display text-lg font-semibold">Ritual Rollers</span>
+            <WheelFinder wheel={wheel} size={28} />
+            <Link href="/" className="font-display text-lg font-semibold">Ritual Rollers</Link>
           </div>
           <p className="mt-3 max-w-sm text-[15px] leading-relaxed">
             Spots to ride and people to ride with: skateboards, roller and inline skates, scooters, BMX and mountain bikes,

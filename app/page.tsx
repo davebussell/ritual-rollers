@@ -60,10 +60,12 @@ export default async function Home() {
             See each one in 3D, see people riding it, and tag the one you&apos;re riding next.
           </p>
           <div className="mt-8"><CitySearch cities={cityOptions} big /></div>
+          <p className="mt-3 text-[15px] text-asphalt-2">Tap the yellow wheel to find the closest skatepark.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {popular.slice(0, 8).map(c => c && <Link key={c.slug} href={`/cities/${c.slug}`} className="chip">{c.name}</Link>)}
             <Link href="/cities" className="chip">All cities</Link>
           </div>
+          <Link href="/photos" className="prose-link mt-5 inline-block font-bold">Find riding photos on your device</Link>
           <ol className="mt-10 grid gap-4 border-t-2 border-concrete-2 pt-6 text-[15px] sm:grid-cols-3">
             {[['Find the park', 'Its layout in 3D, the climbs and drops, photos of people riding it.'], ['Tag it', 'Say which day you’re riding it. Everyone sees the count.'], ['Ride with friends', 'Friends see it’s you, and you see where they’re riding.']].map(([t, d], i) => (
               <li key={t} className="flex gap-3 sm:block">

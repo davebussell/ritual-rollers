@@ -10,6 +10,7 @@ const PAGES: { path: string; priority: number; changeFrequency: 'daily' | 'weekl
   { path: '/', priority: 1, changeFrequency: 'daily' },
   { path: '/cities', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/spots', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/photos', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/riding', priority: 0.7, changeFrequency: 'daily' },
   { path: '/events', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/crews', priority: 0.8, changeFrequency: 'weekly' },

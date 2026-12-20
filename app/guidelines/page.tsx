@@ -14,12 +14,17 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
   { title: 'Plans are for your friends', body: <>
     <p>On any spot or park you can say you&apos;ll be there on a day. Everyone sees how many riders plan to come; only your friends see that it&apos;s you. A plan disappears after that day.</p>
     <p>Friends are riders who accepted your request, or whose request you accepted. Being friends doesn&apos;t open messages: there still aren&apos;t any. Only accept people you know or have ridden with, and remove a friend any time from their page.</p></> },
+  { title: 'Find a riding buddy', body: <>
+    <p>Tap the yellow wheel to find the nearest listed skatepark. Your device calculates the distance. Your GPS coordinates stay on your device.</p>
+    <p>Save your profile to browse riders who share an activity with you. To find a buddy now, turn on “List me on Riders” and confirm you’re 18 or older. Riders confirm their own age. The search shares a public meeting park for up to an hour and checks other parks within 40 km.</p>
+    <p>Both riders must agree before an invitation shows their names. To stop looking, tap the wheel again or go to <Link href="/me" className="prose-link">your profile</Link>.</p></> },
   { title: 'Accounts are for riders 16 and over', body: <>
     <p>Anyone can browse spots, crews and who&apos;s riding. To tag a spot, add friends, post photos or list yourself, you need an account, and you confirm you&apos;re 16 or older.</p>
     <p>Younger riders: crews and lessons programs are the place to start, with a parent or guardian. Many are listed under <Link href="/crews?who=kids" className="prose-link">Crews for kids</Link> and <Link href="/crews?who=families" className="prose-link">families</Link>.</p></> },
   { title: 'Photos: yours, and with people’s OK', body: <>
-    <p>Only post photos you took. Anyone you can recognise has to be OK with being posted, and no photos of kids without their parent&apos;s say-so. Photos are shrunk and the camera&apos;s location data is removed before they&apos;re stored. Every photo has a report link, and you can delete yours any time.</p>
-    <p>The other photos on the site are ones their photographers have shared openly (public domain or Creative Commons), each credited with a link to where it came from. If one of them is you and you&apos;d like it down, report it and it comes down.</p></> },
+    <p>Choose photos you took. Get permission from everyone recognisable and leave out photos that feature children. You must be at least 16 to submit.</p>
+    <p><Link className="prose-link" href="/photos">Find riding photos</Link> checks only the pictures you select. It compares location tags with park boundaries, trails and map pins on your device. A photo taken near a park may show something else. Review the place and the photo before sharing.</p>
+    <p>Only selected, resized copies are submitted. The camera location is removed. Guest submissions go for review. Signed-in riders can post directly and delete their posts. Each park photo shows the park you chose.</p></> },
   { title: 'Keep personal details off the page', body: <>
     <p>Your profile shows the city you ride in and the spots you choose, never where you live. Don&apos;t post phone numbers, addresses or anyone else&apos;s details in captions or notes.</p></> },
   { title: 'Ride like a local', body: <>

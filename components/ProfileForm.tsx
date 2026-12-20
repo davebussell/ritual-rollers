@@ -27,7 +27,7 @@ export default function ProfileForm({ userId, profile, cities, spots, next }: {
   const [level, setLevel] = useState<Level | ''>(profile?.level ?? '')
   const [city, setCity] = useState(profile?.home_city ?? '')
   const [homeSpots, setHomeSpots] = useState<string[]>(profile?.home_spots ?? [])
-  const [open, setOpen] = useState(profile?.open_to_ride ?? true)
+  const [open, setOpen] = useState(profile?.open_to_ride ?? false)
   const [bio, setBio] = useState(profile?.bio ?? '')
   const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [error, setError] = useState('')
@@ -152,7 +152,7 @@ export default function ProfileForm({ userId, profile, cities, spots, next }: {
 
       <label className="flex items-start gap-3 text-[16px]">
         <input type="checkbox" checked={open} onChange={e => setOpen(e.target.checked)} className="mt-0.5 h-5 w-5 accent-[#1F201C]" />
-        <span><span className="font-bold">List me on Riders.</span> <span className="text-asphalt-2">People in {cityName ?? 'your city'} can see your name, what you ride and your spots, and add you as a friend.</span></span>
+        <span><span className="font-bold">List me on Riders.</span> <span className="text-asphalt-2">Riders who share an activity can see your name and spots and send a friend request. Tap the wheel to find a riding buddy.</span></span>
       </label>
 
       {error && <p role="alert" className="rounded-lg bg-fire/10 px-4 py-3 font-semibold text-fire">{error}</p>}

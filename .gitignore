@@ -48,3 +48,6 @@ next-env.d.ts
 
 # downloaded originals for scripts/build-photos.mjs
 /.cache/
+
+# Browser assets prepared before dev/build
+/public/riding-detector/

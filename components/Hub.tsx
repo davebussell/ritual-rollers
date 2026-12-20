@@ -33,7 +33,7 @@ interface Props {
   parks: NearPark[]
   shops: NearShop[]
   companies?: { list: (Company & { distanceKm: number })[]; nearest: boolean }
-  riders: RiderCard[]
+  riders: RiderCard[] | null
   nearby?: { slug: string; name: string }[]
   radiusKm: number
   wheelLabel?: string
@@ -140,13 +140,14 @@ export default function Hub({ title, subtitle, point, citySlug, riding, events =
         <aside className="space-y-10">
           <section>
             <h2 className="h-section text-[20px]">Riders here</h2>
-            <p className="mt-1 text-[14px] text-muted">Open to riding with people.</p>
-            {riders.length ? (
+            {riders === null ? (
+              <p className="mt-3 text-[15px]"><Link href={`/me?next=${encodeURIComponent(citySlug ? `/cities/${citySlug}` : '/riders')}`} className="prose-link font-semibold">Set up your rider profile</Link> to find people who ride what you ride.</p>
+            ) : riders.length ? (
               <div className="rows mt-3">{riders.map(r => <RiderRow key={r.username} r={r} />)}</div>
             ) : (
-              <p className="mt-3 text-[15px] text-asphalt-2">Nobody listed yet.</p>
+              <p className="mt-3 text-[15px] text-asphalt-2">No matching riders here yet.</p>
             )}
-            <Link href="/me" className="btn btn-ghost mt-3 w-full">List yourself</Link>
+            {riders && <Link href="/me" className="btn btn-ghost mt-3 w-full">Edit your profile</Link>}
           </section>
           {nearby.length > 0 && (
             <section>

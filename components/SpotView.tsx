@@ -38,7 +38,7 @@ export interface SpotFacts {
 
 interface Props {
   facts: SpotFacts
-  riders: RiderCard[]
+  riders: RiderCard[] | null
   crews: (Crew & { distanceKm: number })[]
   nearbySpots: (IndexedSpot & { distanceKm: number })[]
   nearbyParks: NearPark[]
@@ -113,7 +113,9 @@ export default function SpotView({ facts, riders, crews, nearbySpots, nearbyPark
 
           <section>
             <SectionHead title="Riders who ride here" />
-            {riders.length ? (
+            {riders === null ? (
+              <Empty><Link href="/me?next=/riders" className="prose-link font-semibold">Set up your rider profile</Link> to find people who ride what you ride.</Empty>
+            ) : riders.length ? (
               <div className="rows panel px-4 sm:px-5">{riders.map(r => <RiderRow key={r.username} r={r} />)}</div>
             ) : (
               <Empty>Is this your spot? <Link href="/me" className="prose-link font-semibold">Add it to your profile</Link> so people who ride here can find you.</Empty>

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import type { User as SupaUser } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
-import Wheel from '@/components/Wheel'
+import WheelFinder from '@/components/WheelFinder'
 import { WheelPicker, type WheelValue } from '@/components/WheelPicker'
 
 const LINKS = [
@@ -49,10 +49,10 @@ export default function Navbar({ wheel }: { wheel: WheelValue | null }) {
     <header className="sticky top-0 z-50 bg-asphalt text-flyer">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 lg:gap-5">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Ritual Rollers home">
-            <Wheel size={30} />
-            <span className={`font-display text-[17px] font-semibold tracking-tight sm:text-lg ${wheel ? 'hidden min-[420px]:inline' : ''}`}>Ritual Rollers</span>
-          </Link>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <WheelFinder wheel={wheel} />
+            <Link href="/" aria-label="Ritual Rollers home" className={`font-display text-[17px] font-semibold tracking-tight sm:text-lg ${wheel ? 'hidden min-[420px]:inline' : ''}`}>Ritual Rollers</Link>
+          </div>
           {/* What you ride: on phones only once picked (the bar under the header asks first) */}
           <div className={wheel ? '' : 'hidden sm:block'}><WheelPicker current={wheel} /></div>
         </div>
@@ -85,6 +85,7 @@ export default function Navbar({ wheel }: { wheel: WheelValue | null }) {
       {open && (
         <nav id="phone-menu" aria-label="Main" className="border-t border-flyer/10 px-4 pb-5 pt-2 md:hidden">
           <ul className="flex flex-col">
+            <li><Link href="/" onClick={() => setOpen(false)} className="block py-3 font-display text-xl font-semibold">Home</Link></li>
             {LINKS.map(l => (
               <li key={l.href}>
                 <Link href={l.href} aria-current={current(l.href) ? 'page' : undefined}
