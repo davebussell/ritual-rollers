@@ -57,7 +57,7 @@ function PlaceChoice({ item, spots, here, choose }: {
     : [...(here ? [here] : []), ...item.suggestions.map(m => m.spot).filter(s => s.href !== here?.href)]
   return (
     <div className="mt-2 text-sm">
-      {item.venue && <p className="font-bold"><a href={item.venue.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">{item.venue.name}</a> <span className="font-normal">{item.venue.place}</span>{' '}
+      {item.venue && <p className="font-bold"><button type="button" onClick={() => window.open(item.venue?.href, '_blank', 'noopener,noreferrer')} className="text-left underline underline-offset-2">{item.venue.name}</button> <span className="font-normal">{item.venue.place}</span>{' '}
         <button type="button" className="prose-link" onClick={() => setChange(!change)}>{change ? 'Done' : 'Change'}</button></p>}
       {(!item.venue || change) && <>
         <input className="field mt-2" value={search} onChange={e => setSearch(e.target.value)}

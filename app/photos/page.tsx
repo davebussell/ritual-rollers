@@ -21,7 +21,7 @@ export default async function PhotoFinder() {
     <div className="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
       <h1 className="h-display text-[32px] sm:text-[46px]">Find your riding photos</h1>
       <p className="mt-4 max-w-xl text-[17px] leading-relaxed">Choose a few pictures or a whole ride. We’ll check their location tags against park boundaries, trails and map pins. We also look for riders with boards or bikes.</p>
-      <div className="mt-6"><PhotoUpload meId={poster} /></div>
+      <div className="mt-6"><PhotoUpload key={poster ?? 'guest'} meId={poster} /></div>
       <p className="mt-5 text-sm text-muted">Only the photos you pick are checked, on this device. You decide what to share. A park match means the photo was taken nearby. You can change any suggestion.</p>
     </div>
   )
