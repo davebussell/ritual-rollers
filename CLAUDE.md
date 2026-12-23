@@ -64,6 +64,9 @@ their place (Dave asked for them), not as routes.
 - Map data and tiles are OpenStreetMap (ODbL; tile policy: light use, keep the credit). Keep the credit lines.
 
 ## Deploy log
+- 2026-12-23: pro profiles live (PR #17, merged at b32ecd7, deploy `6b2c4ab5a25ce110c871cabd`, Dave's yes in chat: "Add them").
+  /athletes lists 325 (313 new pros plus the 22 riders), filters by sport and country; profile pages show spots they ride,
+  known for and sponsors; spot pages show "Pros who ride here" (116 sourced tags on 38 spots). Checked live: /athletes 200, 325 profiles.
 - Live since 2026-12-23 (merged at 791108f, deploy `6b2c1ae560b5068ae1718312`, Dave's yes in chat; TEST update sent and read). An update to a
   listed crew gets its own thank-you and next steps, and only asks for what changed (`link` is optional on an update). `components/CrewForm.tsx` only.
 - 2026-12-16: merged PR #12 (Supabase fail-fast) on Dave's OK to ship waiting work ("wrap up and push any work that is waiting for approval"); Git deploy `6b22053c52889957b905c944` from `ff786bf`. 20 tests pass, tsc clean. Checked live: home, /spots and three spot pages 200 in 0.4 to 0.7 s (were 7 to 14 s). The Supabase project ritual-rollers is still paused (restoring it was refused by this session's permission check) and migrations 004 to 006 are still Dave's to run.
