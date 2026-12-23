@@ -22,12 +22,17 @@ export function EventRow({ e, distanceKm }: { e: RideEvent; distanceKm?: number 
 
 export function AthleteCard({ a }: { a: Athlete }) {
   const best = [...a.results].sort((x, y) => (x.place ?? 99) - (y.place ?? 99) || y.year - x.year)[0]
+  const tags = a.spots?.length ?? 0
   return (
     <Link href={`/athletes/${a.slug}`} className="panel group block p-4 hover:border-asphalt/30">
       <p className="text-[13px] font-semibold text-muted">{a.disciplines.map(d => DISCIPLINE_LABEL[d]).join(', ')} · {a.home}</p>
       <p className="mt-1 text-[19px] font-bold group-hover:underline">{a.name}</p>
-      {best && <p className="mt-1 text-[14px] text-asphalt-2">{placeLabel(best.place)} {best.class ? `${best.class}, ` : ''}{best.event} {best.year}</p>}
-      <p className="mt-1 text-[13px] text-muted">{a.results.length} sourced result{a.results.length === 1 ? '' : 's'}</p>
+      {best ? <p className="mt-1 text-[14px] text-asphalt-2">{placeLabel(best.place)} {best.class ? `${best.class}, ` : ''}{best.event} {best.year}</p>
+        : a.notable?.[0] && <p className="mt-1 text-[14px] text-asphalt-2">{a.notable[0]}</p>}
+      <p className="mt-1 text-[13px] text-muted">
+        {a.results.length > 0 ? `${a.results.length} sourced result${a.results.length === 1 ? '' : 's'}` : (a.memorial ? 'In memory' : a.level === 'elite' ? 'National level' : a.level === 'sponsored' ? 'Sponsored' : 'Pro')}
+        {tags > 0 && ` · tagged at ${tags} spot${tags === 1 ? '' : 's'}`}
+      </p>
     </Link>
   )
 }

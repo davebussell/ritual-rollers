@@ -26,6 +26,10 @@ their place (Dave asked for them), not as routes.
 - Photos: only public domain, CC0, CC BY, CC BY-SA or Open Government Licence, credited, or with the photographer's
   written permission. Never copy from Instagram, TikTok, Facebook or news sites. No photos whose subject is a child.
 - Riders/athletes: adults only, public competition results only, every result with a source.
+  Pro profiles (Dave's yes, 2026-12-23): /athletes lists pro and national-level skaters, BMX riders and mountain bikers
+  (research/athletes/pros.json, merged by scripts/build-events.mjs). Besides results they may carry what they're known for,
+  sponsors as the source listed them, and park tags, each tag only with a source showing them at that spot. Still adults
+  only, public professional info only: no ages, family, injuries or personal life.
 - People rules (Dave, 2026-10-27): accounts 16+ (anyone can browse); no private messages; riders show their city and
   chosen spots, never where they live; rider pages are noindex. Friends (request and accept) see each other's tagged
   spots by name; everyone else sees only a count (migrations 005 and 006).

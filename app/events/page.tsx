@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { EVENTS, ATHLETES, eventFits } from '@/lib/events'
 import { COUNTRY_LABEL } from '@/lib/spots-index'
 import { getWheel } from '@/lib/wheel-server'
@@ -30,7 +31,10 @@ export default async function EventsPage() {
       {wheel && <div className="mt-3"><WheelNote label={wheel.lower} /></div>}
       {riders.length > 0 && (
         <section className="mt-10">
-          <h2 className="h-section text-[22px] sm:text-[26px]">Riders to know</h2>
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="h-section text-[22px] sm:text-[26px]">Riders to know</h2>
+            <Link href="/athletes" className="prose-link shrink-0 text-[15px] font-semibold">All {riders.length} pros</Link>
+          </div>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{riders.slice(0, 9).map(a => <AthleteCard key={a.slug} a={a} />)}</div>
         </section>
       )}
