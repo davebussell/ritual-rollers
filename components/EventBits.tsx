@@ -31,7 +31,7 @@ export function AthleteCard({ a }: { a: Athlete }) {
         : a.notable?.[0] && <p className="mt-1 text-[14px] text-asphalt-2">{a.notable[0]}</p>}
       <p className="mt-1 text-[13px] text-muted">
         {a.results.length > 0 ? `${a.results.length} sourced result${a.results.length === 1 ? '' : 's'}` : (a.memorial ? 'In memory' : a.level === 'elite' ? 'National level' : a.level === 'sponsored' ? 'Sponsored' : 'Pro')}
-        {tags > 0 && ` · rides ${tags} of our spot${tags === 1 ? '' : 's'}`}
+        {tags > 0 && ` · tagged at ${tags} spot${tags === 1 ? '' : 's'}`}
       </p>
     </Link>
   )

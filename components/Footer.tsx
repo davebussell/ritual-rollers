@@ -23,6 +23,7 @@ export default function Footer({ wheel }: { wheel: WheelValue | null }) {
             <li><Link className="hover:text-flyer" href="/cities">Cities</Link></li>
             <li><Link className="hover:text-flyer" href="/riding">Who&apos;s riding</Link></li>
             <li><Link className="hover:text-flyer" href="/events">Races and contests</Link></li>
+            <li><Link className="hover:text-flyer" href="/athletes">Pros</Link></li>
             <li><Link className="hover:text-flyer" href="/crews">Crews</Link></li>
             <li><Link className="hover:text-flyer" href="/riders">Riders</Link></li>
           </ul>
