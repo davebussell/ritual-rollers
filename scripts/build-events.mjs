@@ -59,6 +59,35 @@ for (const a of JSON.parse(readFileSync('research/events/riders.json', 'utf8')))
   })
 }
 
+// Pro profiles (research/athletes/pros.json, Dave's yes 2026-12-23): pro and national-level skaters and riders from
+// public media, federations and brand pages. Each has a source; park tags only where a source shows them at that spot.
+// Adults only. A pro who is already a rider above gets the profile fields added to that entry.
+const SPOT_SLUGS = new Set(JSON.parse(readFileSync('data/spots.json', 'utf8')).map(s => s.slug))
+const LEVELS = new Set(['pro', 'elite', 'sponsored'])
+for (const a of JSON.parse(readFileSync('research/athletes/pros.json', 'utf8'))) {
+  const fail = why => dropped.push(`pro ${a.name}: ${why}`)
+  const sources = (a.sources ?? []).filter(isUrl)
+  if (!sources.length) { fail('no source'); continue }
+  const disciplines = (a.disciplines ?? []).filter(d => DISCIPLINES.has(d))
+  if (!disciplines.length) { fail('no discipline'); continue }
+  const country = String(a.country ?? '').toUpperCase()
+  if (!BOX[country]) { fail('no country'); continue }
+  const also = BOX[String(a.also_country ?? '').toUpperCase()] ? String(a.also_country).toUpperCase() : null
+  const spots = (a.spots ?? []).filter(t => SPOT_SLUGS.has(t.slug) && isUrl(t.source)).map(t => ({ slug: t.slug, evidence: clean(t.evidence), source: t.source }))
+  const pro = {
+    level: LEVELS.has(a.level) ? a.level : 'pro', ...(a.memorial ? { memorial: true } : {}), ...(also ? { also_country: also } : {}),
+    discipline: clean(a.discipline), sponsors: (a.sponsors ?? []).map(clean).filter(Boolean), notable: (a.notable ?? []).map(clean).filter(Boolean).slice(0, 4), spots,
+  }
+  const slug = slugify(a.slug ?? a.name)
+  const have = athletes.find(x => x.slug === slug || x.name.toLowerCase() === String(a.name).toLowerCase())
+  if (have) {
+    Object.assign(have, pro, { sources: [...new Set([...have.sources, ...sources])], links: { ...links(a.links), ...have.links } })
+    if (!have.about) have.about = clean(a.about)
+    continue
+  }
+  athletes.push({ slug, name: clean(a.name), disciplines, home: clean(String(a.home ?? '').replace(/\s*\(.*\)\s*/g, ' ')), country, about: clean(a.about), results: [], links: links(a.links), sources, ...pro })
+}
+
 writeFileSync('data/events.json', JSON.stringify({ built: new Date().toISOString(), count: events.length, events }, null, 1) + '\n')
 writeFileSync('data/athletes.json', JSON.stringify({ built: new Date().toISOString(), count: athletes.length, athletes }, null, 1) + '\n')
 console.log(`wrote ${events.length} events (${events.filter(e => e.results.length).length} with results) and ${athletes.length} riders`)

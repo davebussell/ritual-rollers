@@ -16,9 +16,13 @@ export interface RideEvent {
   years: number[]; organiser: string; about: string; results: EventResult[]; links: Record<string, string>; source: string; hub: string | null
 }
 export interface AthleteResult { year: number; event: string; event_slug: string | null; class: string; place: number | null; source: string }
+export interface AthleteSpot { slug: string; evidence: string; source: string }
 export interface Athlete {
   slug: string; name: string; disciplines: EventDiscipline[]; home: string; country: 'CA' | 'US' | 'MX'
   lat?: number; lng?: number; hub?: string | null; about: string; results: AthleteResult[]; links: Record<string, string>; sources: string[]
+  // Pro profiles (research/athletes/pros.json): level, what they're known for, and the spots a source shows them riding
+  level?: 'pro' | 'elite' | 'sponsored'; memorial?: boolean; also_country?: 'CA' | 'US' | 'MX'; discipline?: string
+  sponsors?: string[]; notable?: string[]; spots?: AthleteSpot[]
 }
 
 export const EVENTS = (ev as unknown as { events: RideEvent[] }).events
@@ -46,6 +50,17 @@ export function eventsNear(lat: number, lng: number, km: number, wheel: Wheel | 
 export function eventsAt(place: { park?: string | null; spot?: string | null; lat: number; lng: number }) {
   return EVENTS.filter(e => (place.park && e.park_id === place.park) || (place.spot && e.spot_slug === place.spot)
     || haversineKm(place.lat, place.lng, e.lat, e.lng) < 0.4)
+}
+
+export const LEVEL_LABEL = { pro: 'Pro', elite: 'National level', sponsored: 'Sponsored' } as const
+
+// Pros a source shows riding this spot
+export function athletesAtSpot(spotSlug: string) {
+  return ATHLETES.filter(a => a.spots?.some(t => t.slug === spotSlug))
+}
+
+export function athleteIn(a: Athlete, cc: 'CA' | 'US' | 'MX') {
+  return a.country === cc || a.also_country === cc
 }
 
 export function athletesFor(eventSlug: string) {
