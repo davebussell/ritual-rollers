@@ -64,6 +64,7 @@ their place (Dave asked for them), not as routes.
 - Map data and tiles are OpenStreetMap (ODbL; tile policy: light use, keep the credit). Keep the credit lines.
 
 ## Deploy log
+- 2026-12-26: 10 more credited photos on eight featured parks (PR #18, merged at 43eceed, Dave's yes in chat: "Add the photos"): FDR 2, Underpass Park 3, Lake Cunningham, Grant, Historic Fourth Ward, Lower East Side, Azcapotzalco 1 each. All Commons CC0/CC BY/CC BY-SA, in research/photos/featured-2026-12.json and review.json ok. Images are the 960 px Commons renders (this session couldn't reach Wikimedia from the shell); the next build-photos run fetches them full size. Checked live at 500 px and 1280 px, credits and licence links show. Dunbat, Van Horne and China Creek have no free photos; satellite views stay off (Esri needs a licence, USGS is blurry or out of date, Philadelphia's 2024 aerial is all rights reserved).
 - 2026-12-23: pro profiles live (PR #17, merged at b32ecd7, deploy `6b2c4ab5a25ce110c871cabd`, Dave's yes in chat: "Add them").
   /athletes lists 325 (313 new pros plus the 22 riders), filters by sport and country; profile pages show spots they ride,
   known for and sponsors; spot pages show "Pros who ride here" (116 sourced tags on 38 spots). Checked live: /athletes 200, 325 profiles.
